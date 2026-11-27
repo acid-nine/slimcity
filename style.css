@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a1a;
+    color: #e0e0e0;
+    overflow: hidden;
+    height: 100vh;
+    user-select: none;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Top Bar */
+#top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 6px 20px;
+    background: linear-gradient(180deg, #1a1a3e, #12122a);
+    border-bottom: 2px solid #e94560;
+    flex-wrap: wrap;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.03);
+}
+
+.stat-icon {
+    font-size: 16px;
+}
+
+#money-display { color: #4ade80; }
+#population-display { color: #60a5fa; }
+#happiness-display { color: #fbbf24; }
+
+/* Toolbar */
+#toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 10px;
+    background: #151530;
+    border-bottom: 1px solid #2a2a5a;
+    flex-wrap: wrap;
+}
+
+.tool-btn {
+    padding: 6px 12px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: #1e1e40;
+    color: #c0c0d0;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.tool-btn:hover {
+    background: #2a2a5a;
+    border-color: #e94560;
+    color: #fff;
+}
+
+.tool-btn.active {
+    background: #e94560;
+    border-color: #ff6b81;
+    color: white;
+    box-shadow: 0 0 8px rgba(233, 69, 96, 0.5);
+}
+
+.tool-separator {
+    width: 1px;
+    height: 28px;
+    background: #2a2a5a;
+    margin: 0 4px;
+}
+
+/* Main Area */
+#main-area {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    background: #0d0d20;
+}
+
+/* City Grid Canvas */
+#city-grid {
+    flex: 1;
+    cursor: crosshair;
+}
+
+/* Side Panel */
+#side-panel {
+    width: 230px;
+    background: #151530;
+    border-left: 2px solid #2a2a5a;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 12px;
+}
+
+#side-panel h3 {
+    margin: 8px 0 6px 0;
+    color: #e94560;
+    font-size: 13px;
+    border-bottom: 1px solid #2a2a5a;
+    padding-bottom: 4px;
+}
+
+#side-panel h3:first-child {
+    margin-top: 0;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(42, 42, 90, 0.4);
+}
+
+.stat-row span:last-child {
+    color: #4ade80;
+    font-weight: 600;
+}
+
+#building-info {
+    min-height: 80px;
+    background: #1a1a35;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+#building-info p {
+    color: #808090;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* Status Bar */
+#status-bar {
+    padding: 5px 15px;
+    background: #12122a;
+    border-top: 1px solid #2a2a5a;
+    font-size: 12px;
+    color: #a0b0d0;
+}
+
+/* Modal */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+#modal-overlay.hidden {
+    display: none;
+}
+
+#building-modal {
+    background: linear-gradient(135deg, #1a1a3e, #12122a);
+    border: 2px solid #e94560;
+    border-radius: 10px;
+    padding: 18px;
+    min-width: 280px;
+    max-width: 380px;
+    box-shadow: 0 0 30px rgba(233, 69, 96, 0.2);
+}
+
+#building-modal h3 {
+    color: #e94560;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+#modal-content {
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.modal-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+}
+
+.modal-stat span:last-child {
+    color: #4ade80;
+    font-weight: 600;
+}
+
+#modal-close {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #e94560;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    width: 100%;
+    transition: background 0.15s;
+}
+
+#modal-close:hover {
+    background: #ff6b81;
+}
+
+/* Tutorial Modal */
+#tutorial-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+}
+
+#tutorial-overlay.hidden {
+    display: none;
+}
+
+#tutorial-modal {
+    background: linear-gradient(135deg, #1a1a3e, #0f0f2a);
+    border: 2px solid #e94560;
+    border-radius: 14px;
+    padding: 28px;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 0 40px rgba(233, 69, 96, 0.3);
+}
+
+#tutorial-modal h2 {
+    color: #e94560;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 22px;
+}
+
+#tutorial-content p {
+    color: #c0d0e0;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+#tutorial-content h3 {
+    color: #60a5fa;
+    margin: 14px 0 8px 0;
+    font-size: 15px;
+}
+
+.tutorial-steps {
+    color: #c0d0e0;
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.tutorial-steps li {
+    margin-bottom: 4px;
+}
+
+.tutorial-tips {
+    color: #c0d0e0;
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.tutorial-tips li {
+    margin-bottom: 2px;
+}
+
+#tutorial-start {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #e94560, #ff6b81);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    width: 100%;
+    margin-top: 18px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+}
+
+#tutorial-start:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(233, 69, 96, 0.6);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d0d20; }
+::-webkit-scrollbar-thumb { background: #2a2a5a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #e94560; }
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.growing {
+    animation: pulse 2s ease-in-out infinite;
+}

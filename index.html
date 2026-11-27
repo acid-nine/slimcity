@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimCity Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Top Bar -->
+        <div id="top-bar">
+            <div class="stat">
+                <span class="stat-icon">💰</span>
+                <span id="money-display">$30,000</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">👥</span>
+                <span id="population-display">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">📅</span>
+                <span id="date-display">Month 1, Year 1</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">😊</span>
+                <span id="happiness-display">50%</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">⚡</span>
+                <span id="power-display">0/0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">🔍</span>
+                <span id="zoom-display">100%</span>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div id="toolbar">
+            <button class="tool-btn active" data-tool="road" title="Road ($10)">
+                🛤️ Road
+            </button>
+            <button class="tool-btn" data-tool="zone-residential" title="Residential Zone ($50)">
+                🏠 Residential
+            </button>
+            <button class="tool-btn" data-tool="zone-commercial" title="Commercial Zone ($50)">
+                🏪 Commercial
+            </button>
+            <button class="tool-btn" data-tool="zone-industrial" title="Industrial Zone ($75)">
+                🏭 Industrial
+            </button>
+            <div class="tool-separator"></div>
+            <button class="tool-btn" data-tool="power-plant" title="Power Plant ($5,000) - 100 power">
+                ⚡ Power Plant
+            </button>
+            <button class="tool-btn" data-tool="park" title="Park ($200)">
+                🌳 Park
+            </button>
+            <div class="tool-separator"></div>
+            <button class="tool-btn" data-tool="fire-station" title="Fire Station ($3,000)">
+                🚒 Fire
+            </button>
+            <button class="tool-btn" data-tool="police-station" title="Police Station ($3,000)">
+                🚔 Police
+            </button>
+            <button class="tool-btn" data-tool="hospital" title="Hospital ($5,000)">
+                🏥 Hospital
+            </button>
+            <button class="tool-btn" data-tool="stadium" title="Stadium ($10,000)">
+                🏟️ Stadium
+            </button>
+            <div class="tool-separator"></div>
+            <button class="tool-btn" data-tool="bulldoze" title="Bulldoze ($10)">
+                🚜 Bulldoze
+            </button>
+            <button class="tool-btn" data-tool="inspect" title="Inspect building">
+                🔍 Inspect
+            </button>
+            <div class="tool-separator"></div>
+            <button class="tool-btn" id="pause-btn" title="Pause/Resume">
+                ⏸️ Pause
+            </button>
+            <div class="tool-separator"></div>
+            <button class="tool-btn" id="save-btn" title="Save game (Ctrl+S)">
+                💾 Save
+            </button>
+            <button class="tool-btn" id="load-btn" title="Load saved game">
+                📂 Load
+            </button>
+        </div>
+
+        <!-- Main Game Area -->
+        <div id="main-area">
+            <!-- City Grid -->
+            <canvas id="city-grid"></canvas>
+            
+            <!-- Side Panel -->
+            <div id="side-panel">
+                <h3>📊 City Info</h3>
+                <div id="city-stats">
+                    <div class="stat-row">
+                        <span>Residential Zones:</span>
+                        <span id="res-zones">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Commercial Zones:</span>
+                        <span id="com-zones">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Industrial Zones:</span>
+                        <span id="ind-zones">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Houses:</span>
+                        <span id="houses">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Offices:</span>
+                        <span id="offices">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Factories:</span>
+                        <span id="factories">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Jobs Available:</span>
+                        <span id="jobs">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Housing Units:</span>
+                        <span id="housing-units">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Tax Income/Mo:</span>
+                        <span id="tax-income">$0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Unemployment:</span>
+                        <span id="unemployment">0%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>🚶 Walking:</span>
+                        <span id="people-count">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>🚗 Traffic:</span>
+                        <span id="car-count" style="color:#60a5fa">0</span>
+                    </div>
+                </div>
+
+                <h3>👥 NPC Employment</h3>
+                <div id="npc-employment">
+                    <div class="stat-row">
+                        <span>Total Citizens:</span>
+                        <span id="npc-total">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>🏢 Employed:</span>
+                        <span id="npc-employed" style="color:#4ade80">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>💼 Commuting:</span>
+                        <span id="npc-commuting" style="color:#60a5fa">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>😴 Resting:</span>
+                        <span id="npc-resting" style="color:#a78bfa">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>🔍 Unemployed:</span>
+                        <span id="npc-unemployed" style="color:#fbbf24">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>🧓 Retired:</span>
+                        <span id="npc-retired" style="color:#a78bfa">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>😊 Avg Happiness:</span>
+                        <span id="npc-avg-happiness">0%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>⚡ Avg Energy:</span>
+                        <span id="npc-avg-energy">0%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>📊 Total Tax:</span>
+                        <span id="npc-total-tax">$0</span>
+                    </div>
+                </div>
+
+                <h3>📋 Building Info</h3>
+                <div id="building-info">
+                    <p>Select a building with 🔍 to inspect</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Status -->
+        <div id="status-bar">
+            <span id="status-text">🏗️ Welcome to SimCity! Place roads, zone areas, and build your dream city!</span>
+        </div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorial-overlay">
+        <div id="tutorial-modal">
+            <h2>🏙️ Welcome to SimCity!</h2>
+            <div id="tutorial-content">
+                <p><strong>Your goal:</strong> Build and grow a thriving city from an empty plot of land!</p>
+                
+                <h3>📋 How to Play:</h3>
+                <ol class="tutorial-steps">
+                    <li><strong>Build Roads</strong> (Tool 1) - Connect your city. Zones need roads nearby to develop.</li>
+                    <li><strong>Place Zones</strong> (Tools 2-4) - Zone areas for Residential 🏠, Commercial 🏪, and Industrial 🏭 use.</li>
+                    <li><strong>Watch it grow!</strong> Zones automatically develop into buildings when they have road access.</li>
+                    <li><strong>Build Power Plants</strong> (Tool 5) - Buildings need electricity to grow larger.</li>
+                    <li><strong>Add Services</strong> - Parks, fire stations, hospitals keep citizens happy!</li>
+                </ol>
+                
+                <h3>💡 Tips:</h3>
+                <ul class="tutorial-tips">
+                    <li>🛤️ Roads auto-connect to neighboring roads</li>
+                    <li>⚡ Buildings glow yellow when powered, gray when not</li>
+                    <li>😊 Happiness drives population growth</li>
+                    <li>📊 Check the side panel for city stats</li>
+                    <li>⏸️ Press Space to pause the game</li>
+                </ul>
+            </div>
+            <button id="tutorial-start" onclick="startTutorial()">Start Building! 🏗️</button>
+        </div>
+    </div>
+
+    <!-- Building Info Modal -->
+    <div id="modal-overlay" class="hidden">
+        <div id="building-modal">
+            <h3 id="modal-title">Building Details</h3>
+            <div id="modal-content"></div>
+            <button id="modal-close">Close</button>
+        </div>
+    </div>
+
+    <script src="npc-system.js"></script>
+    <script src="npc-assignment.js"></script>
+    <script src="npc-commute.js"></script>
+    <script src="npc-renderer.js"></script>
+    <script src="npc-stats.js"></script>
+    <script src="npc-milestone7.js"></script>
+    <script src="npc-building-growth.js"></script>
+    <script src="npc-fire.js"></script>
+    <script src="npc-police.js"></script>
+    <script src="npc-health.js"></script>
+    <script src="npc-road-access.js"></script>
+    <script src="npc-happiness.js"></script>
+    <script src="npc-education.js"></script>
+    <script src="npc-water.js"></script>
+    <script src="npc-power.js"></script>
+    <script src="npc-economy.js"></script>
+    <script src="npc-crime.js"></script>
+    <script src="npc-trash.js"></script>
+    <script src="npc-weather.js"></script>
+    <script src="npc-traffic.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
